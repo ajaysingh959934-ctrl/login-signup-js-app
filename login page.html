@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login & Signup</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #5b86e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .toggle {
+      text-align: center;
+      margin-top: 10px;
+      cursor: pointer;
+      color: blue;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 id="title">Login</h2>
+
+  <!-- Signup Form -->
+  <div id="signupForm" class="hidden">
+    <input type="text" id="signupName" placeholder="Enter Name">
+    <input type="email" id="signupEmail" placeholder="Enter Email">
+    <input type="password" id="signupPassword" placeholder="Enter Password">
+    <button onclick="signup()">Sign Up</button>
+  </div>
+
+  <!-- Login Form -->
+  <div id="loginForm">
+    <input type="email" id="loginEmail" placeholder="Enter Email">
+    <input type="password" id="loginPassword" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="toggle" onclick="toggleForm()">
+    Don't have an account? Sign Up
+  </div>
+</div>
+
+<script>
+  let isLogin = true;
+
+  function toggleForm() {
+    isLogin = !isLogin;
+    document.getElementById("loginForm").classList.toggle("hidden");
+    document.getElementById("signupForm").classList.toggle("hidden");
+    document.getElementById("title").innerText = isLogin ? "Login" : "Sign Up";
+    document.querySelector(".toggle").innerText = isLogin 
+      ? "Don't have an account? Sign Up" 
+      : "Already have an account? Login";
+  }
+
+  function signup() {
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim();
+    let password = document.getElementById("signupPassword").value.trim();
+
+    if (!name || !email || !password) {
+      alert("All fields are required!");
+      return;
+    }
+
+    let user = { name, email, password };
+    localStorage.setItem(email, JSON.stringify(user));
+
+    alert("Signup successful! Now login.");
+    toggleForm();
+  }
+
+  function login() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value.trim();
+
+    let user = JSON.parse(localStorage.getItem(email));
+
+    if (!user) {
+      alert("User not found!");
+      return;
+    }
+
+    if (user.password === password) {
+      alert("Login successful! Welcome " + user.name);
+    } else {
+      alert("Incorrect password!");
+    }
+  }
+</script>
+
+</body>
+</html>
